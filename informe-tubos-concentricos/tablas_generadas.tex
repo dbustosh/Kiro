@@ -1,0 +1,122 @@
+% ===== TABLA DATOS EXPERIMENTALES =====
+\begin{table}[H]\centering
+\caption{Datos experimentales registrados (temperaturas en \si{\celsius}, caudales en \si{g/s}).}
+\label{tab:datos}
+\footnotesize
+\begin{tabular}{llcccccccccccc}
+\toprule
+Config. & $q_f$ & $\dot m_c$ & $\dot m_f$ & T1 & T2 & T3 & T4 & T5 & T6 & T7 & T8 & T9 & T10 \\
+\midrule
+Paralelo & 10 & 30,8 & 8,8 & 45,0 & 39,8 & 19,3 & 32,6 & 43,5 & 23,2 & 41,4 & 26,6 & 30,7 & 40,3 \\
+Paralelo & 25 & 32,0 & 25,1 & 45,3 & 38,8 & 22,1 & 30,6 & 44,0 & 23,7 & 41,9 & 27,0 & 27,5 & 39,2 \\
+Paralelo & 40 & 30,6 & 42,6 & 45,3 & 36,9 & 22,1 & 26,9 & 44,4 & 24,1 & 42,3 & 27,4 & 26,3 & 38,5 \\
+Paralelo & 50 & 29,4 & 50,3 & 44,4 & 35,0 & 19,0 & 23,6 & 45,1 & 24,8 & 43,0 & 28,0 & 23,4 & 36,9 \\
+Contraf. & 50 & 29,4 & 48,2 & 44,3 & 35,0 & 19,7 & 24,4 & 45,5 & 25,2 & 43,4 & 28,5 & 21,6 & 37,5 \\
+Contraf. & 40 & 28,9 & 39,7 & 45,0 & 35,9 & 18,5 & 25,0 & 45,7 & 25,4 & 43,6 & 28,7 & 20,2 & 37,9 \\
+Contraf. & 25 & 27,9 & 23,4 & 45,2 & 37,4 & 19,3 & 28,4 & 45,7 & 25,5 & 43,7 & 28,8 & 21,3 & 39,3 \\
+Contraf. & 10 & 27,3 & 9,9 & 45,2 & 39,2 & 18,9 & 32,9 & 45,8 & 25,5 & 43,7 & 28,9 & 23,7 & 40,7 \\
+\bottomrule\end{tabular}\end{table}
+
+% ===== BALANCES =====
+\begin{table}[H]\centering
+\caption{Balances de energía --- Flujo paralelo.}
+\label{tab:bal-fluj}
+\begin{tabular}{ccccc}
+\toprule
+$q_f$ (g/s) & $\dot Q_c$ (W) & $\dot Q_f$ (W) & $\dot Q_{prom}$ (W) & Dif. (\%) \\
+\midrule
+10 & 670,3 & 485,5 & 577,9 & 27,6 \\
+25 & 861,8 & 891,0 & 876,4 & 3,3 \\
+40 & 1076,8 & 863,5 & 970,1 & 19,8 \\
+50 & 1154,1 & 963,3 & 1058,7 & 16,5 \\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[H]\centering
+\caption{Balances de energía --- Contraflujo.}
+\label{tab:bal-cont}
+\begin{tabular}{ccccc}
+\toprule
+$q_f$ (g/s) & $\dot Q_c$ (W) & $\dot Q_f$ (W) & $\dot Q_{prom}$ (W) & Dif. (\%) \\
+\midrule
+50 & 1146,6 & 944,2 & 1045,4 & 17,7 \\
+40 & 1102,7 & 1084,2 & 1093,5 & 1,7 \\
+25 & 908,8 & 887,6 & 898,2 & 2,3 \\
+10 & 687,3 & 580,3 & 633,8 & 15,6 \\
+\bottomrule\end{tabular}\end{table}
+
+% ===== COEFICIENTES h =====
+\begin{table}[H]\centering
+\caption{Coeficientes de convección teóricos y experimentales --- Flujo paralelo. $h$ en \si{W/(m^2.K)}.}
+\label{tab:h-fluj}
+\begin{tabular}{cccccccc}
+\toprule
+$q_f$ & $Re_i$ & $Re_o$ & $h_{i,teo}$ & $h_{o,teo}$ & $h_{i,exp}$ & $h_{o,exp}$ & $T_p$ (\si{\celsius}) \\
+\midrule
+10 & 6272 & 456 & 2613 & 873 & 1433 & 2589 & 30,7 \\
+25 & 6466 & 1315 & 2696 & 1637 & 2373 & 3367 & 33,0 \\
+40 & 6083 & 2147 & 2553 & 2230 & 3323 & 2543 & 33,0 \\
+50 & 5694 & 2350 & 2410 & 2427 & 3475 & 2400 & 31,3 \\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[H]\centering
+\caption{Coeficientes de convección teóricos y experimentales --- Contraflujo. $h$ en \si{W/(m^2.K)}.}
+\label{tab:h-cont}
+\begin{tabular}{cccccccc}
+\toprule
+$q_f$ & $Re_i$ & $Re_o$ & $h_{i,teo}$ & $h_{o,teo}$ & $h_{i,exp}$ & $h_{o,exp}$ & $T_p$ (\si{\celsius}) \\
+\midrule
+50 & 5695 & 2292 & 2411 & 2375 & 3558 & 2478 & 31,5 \\
+40 & 5676 & 1875 & 2392 & 2112 & 3047 & 2828 & 31,4 \\
+25 & 5562 & 1162 & 2333 & 1555 & 2350 & 2868 & 31,6 \\
+10 & 5528 & 516 & 2307 & 939 & 1575 & 2722 & 31,3 \\
+\bottomrule\end{tabular}\end{table}
+
+% ===== U =====
+\begin{table}[H]\centering
+\caption{Coeficiente global $U$ teórico (resistencias) y experimental (DMLT) --- Flujo paralelo. $U$ referido a $A_i$, en \si{W/(m^2.K)}.}
+\label{tab:U-fluj}
+\begin{tabular}{cccccc}
+\toprule
+$q_f$ & $\Delta T_{lm}$ (\si{\celsius}) & $U_{teo}$ & $U_{exp}$ & Dif. (\%) & $UA_{teo}$ (W/K) \\
+\midrule
+10 & 14,49 & 715 & 998 & 28,3 & 28,59 \\
+25 & 14,44 & 1063 & 1519 & 30,0 & 42,50 \\
+40 & 15,68 & 1211 & 1548 & 21,8 & 48,39 \\
+50 & 17,43 & 1221 & 1520 & 19,6 & 48,81 \\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[H]\centering
+\caption{Coeficiente global $U$ teórico (resistencias) y experimental (DMLT) --- Contraflujo. $U$ referido a $A_i$, en \si{W/(m^2.K)}.}
+\label{tab:U-cont}
+\begin{tabular}{cccccc}
+\toprule
+$q_f$ & $\Delta T_{lm}$ (\si{\celsius}) & $U_{teo}$ & $U_{exp}$ & Dif. (\%) & $UA_{teo}$ (W/K) \\
+\midrule
+50 & 17,50 & 1211 & 1495 & 19,0 & 48,38 \\
+40 & 18,62 & 1145 & 1470 & 22,1 & 45,77 \\
+25 & 17,42 & 976 & 1291 & 24,4 & 38,99 \\
+10 & 15,92 & 724 & 996 & 27,3 & 28,94 \\
+\bottomrule\end{tabular}\end{table}
+
+% ===== EFECTIVIDAD =====
+\begin{table}[H]\centering
+\caption{Efectividad por $\dot Q/\dot Q_{\max}$ y por $\varepsilon$--NTU --- Flujo paralelo.}
+\label{tab:eps-fluj}
+\begin{tabular}{ccccccc}
+\toprule
+$q_f$ & $c$ & NTU & $\dot Q_{\max}$ (W) & $\varepsilon_{Q}$ & $\varepsilon_{NTU}$ & Dif. (\%) \\
+\midrule
+10 & 0,284 & 0,781 & 938,4 & 0,616 & 0,493 & 24,9 \\
+25 & 0,784 & 0,406 & 2427,9 & 0,361 & 0,289 & 25,0 \\
+40 & 0,718 & 0,378 & 2972,0 & 0,326 & 0,278 & 17,3 \\
+50 & 0,584 & 0,397 & 3114,3 & 0,340 & 0,295 & 15,3 \\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[H]\centering
+\caption{Efectividad por $\dot Q/\dot Q_{\max}$ y por $\varepsilon$--NTU --- Contraflujo.}
+\label{tab:eps-cont}
+\begin{tabular}{ccccccc}
+\toprule
+$q_f$ & $c$ & NTU & $\dot Q_{\max}$ (W) & $\varepsilon_{Q}$ & $\varepsilon_{NTU}$ & Dif. (\%) \\
+\midrule
+50 & 0,610 & 0,393 & 3026,5 & 0,345 & 0,298 & 15,8 \\
+40 & 0,727 & 0,379 & 3198,1 & 0,342 & 0,285 & 19,8 \\
+25 & 0,840 & 0,398 & 2530,8 & 0,355 & 0,292 & 21,8 \\
+10 & 0,363 & 0,699 & 1088,1 & 0,582 & 0,468 & 24,4 \\
+\bottomrule\end{tabular}\end{table}
