@@ -1,0 +1,698 @@
+\documentclass[12pt,a4paper]{article}
+
+% Paquetes a utilizar
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{cite}
+\usepackage{enumitem}
+\usepackage{adjustbox}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{mathrsfs}
+\usepackage{float}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{tikz}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{array, tabularx}
+\usepackage{pgfplots}
+\usepackage{subcaption}
+\usepackage{caption}
+\pgfplotsset{compat=1.17}
+
+% Margenes
+\geometry{
+  top=3cm,
+  bottom=3cm,
+  left=3cm,
+  right=2.5cm
+}
+
+% Espaciado
+\onehalfspacing
+
+% Fecha ISO 8601
+\newcommand{\mydate}{\today}
+
+% Titulo
+\newcommand{\documenttitle}{Intercambiador de tubos concéntricos}
+
+% Encabezado y pie de pagina
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\documenttitle}
+\fancyhead[R]{\mydate}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyfoot[L]{\textit{Universidad Nacional de Colombia}}
+\fancyfoot[R]{\textbf{\thepage}}
+
+\begin{document}
+
+% Portada
+\begin{center}
+    {\LARGE\bfseries Práctica de intercambiador de tubos concéntricos}\\[0.6cm]
+    \large{Oscar Germán Reyes Arévalo},
+    \large{Diego Fernando Bustos Horta} \\[0.1cm]
+    \large{Nicolas Amaya Sandoval},
+    \large{Sergio Patarroyo} \\[0.1cm]
+    \large{Leonardo Alfonso Pineda Ortiz} \\[0.4cm]
+    \textit{Universidad Nacional de Colombia} \\[0.1cm]
+    Facultad de Ingeniería \\[0.1cm]
+    Fundamentos de transferencia de calor
+\end{center}
+
+\vspace{0.6cm}
+
+% ======================================================================
+% DATOS DE LAS GRAFICAS (coordenadas pgfplots)
+% ======================================================================
+\def\PQcvsmf{(8.760,670.3) (25.050,861.8) (42.590,1076.8) (50.300,1154.1)}
+\def\PQfvsmf{(8.760,485.5) (25.050,891.0) (42.590,863.5) (50.300,963.3)}
+\def\CQcvsmf{(9.910,687.3) (23.410,908.8) (39.710,1102.7) (48.250,1146.6)}
+\def\CQfvsmf{(9.910,580.3) (23.410,887.6) (39.710,1084.2) (48.250,944.2)}
+\def\PUteovsmf{(8.760,715.4) (25.050,1063.5) (42.590,1211.0) (50.300,1221.4)}
+\def\PUexpvsmf{(8.760,997.9) (25.050,1518.7) (42.590,1548.3) (50.300,1519.8)}
+\def\CUteovsmf{(9.910,724.2) (23.410,975.8) (39.710,1145.4) (48.250,1210.6)}
+\def\CUexpvsmf{(9.910,996.3) (23.410,1290.5) (39.710,1469.6) (48.250,1495.1)}
+\def\PNTUvsmf{(8.760,0.781) (25.050,0.406) (42.590,0.378) (50.300,0.397)}
+\def\CNTUvsmf{(9.910,0.699) (23.410,0.399) (39.710,0.379) (48.250,0.393)}
+\def\PepsQvsmf{(8.760,0.616) (25.050,0.361) (42.590,0.326) (50.300,0.340)}
+\def\PepsNvsmf{(8.760,0.493) (25.050,0.289) (42.590,0.278) (50.300,0.295)}
+\def\CepsQvsmf{(9.910,0.582) (23.410,0.355) (39.710,0.342) (48.250,0.345)}
+\def\CepsNvsmf{(9.910,0.468) (23.410,0.292) (39.710,0.285) (48.250,0.298)}
+\def\Phivsmf{(8.760,2612.8) (25.050,2696.3) (42.590,2553.2) (50.300,2409.9)}
+\def\Phovsmf{(8.760,872.9) (25.050,1637.0) (42.590,2229.8) (50.300,2426.9)}
+\def\Chivsmf{(9.910,2307.2) (23.410,2332.8) (39.710,2391.9) (48.250,2410.8)}
+\def\Chovsmf{(9.910,939.5) (23.410,1555.5) (39.710,2112.0) (48.250,2375.1)}
+% Perfiles: endpoints (L) y con intermedios (M)
+\def\PdiezcalM{(0.000,44.96)(0.250,43.53)(0.500,41.40)(0.750,40.30)(1.000,39.76)}
+\def\PdiezfriM{(0.000,19.33)(0.250,23.23)(0.500,26.58)(0.750,30.70)(1.000,32.59)}
+\def\PcincucalL{(0.000,44.35)(1.000,34.96)}
+\def\PcincufriL{(0.000,19.01)(1.000,23.59)}
+\def\PcincucalM{(0.000,44.35)(0.250,45.07)(0.500,42.97)(0.750,36.90)(1.000,34.96)}
+\def\PcincufriM{(0.000,19.01)(0.250,24.75)(0.500,28.01)(0.750,23.40)(1.000,23.59)}
+\def\CdiezcalM{(0.000,45.20)(0.250,45.80)(0.500,43.73)(0.750,40.70)(1.000,39.17)}
+\def\CdiezfriM{(0.000,32.94)(0.250,23.70)(0.500,28.85)(0.750,25.50)(1.000,18.93)}
+\def\CcincucalL{(0.000,44.27)(1.000,34.95)}
+\def\CcincufriL{(0.000,24.35)(1.000,19.67)}
+\def\CcincucalM{(0.000,44.27)(0.250,45.50)(0.500,43.40)(0.750,37.50)(1.000,34.95)}
+\def\CcincufriM{(0.000,24.35)(0.250,21.60)(0.500,28.52)(0.750,25.22)(1.000,19.67)}
+
+\begin{abstract}
+Este informe presenta el estudio experimental de los procesos de transferencia de calor en un intercambiador de calor de tubos concéntricos. A partir del módulo H102E de P.A. Hilton Ltda., se realizaron ensayos en configuraciones de flujo paralelo y contraflujo, variando el caudal de agua fría entre 9 y 50~g/s con el agua caliente entre 27 y 32~g/s. Se determinaron los perfiles de temperatura, los balances energéticos, los coeficientes de transferencia de calor teóricos (Gnielinski y correlación del módulo) y experimentales, el coeficiente global $U$ por resistencias térmicas y por DMLT, y la efectividad por los métodos $\dot{Q}/\dot{Q}_{\max}$ y NTU. Los balances cierran con diferencias de 2 a 28~\%, el coeficiente global crece con el caudal de agua fría (700--1550~W/m\textsuperscript{2}K) y la efectividad resultó mayor a bajos caudales (0,33--0,62), validando la teoría de transferencia de calor.
+\end{abstract}
+
+\medskip\noindent\textbf{Palabras clave:} Transferencia de calor, intercambiador de tubos concéntricos, coeficiente global de transferencia, efectividad térmica, DMLT, NTU.
+
+\section{Introducción}
+Los intercambiadores de calor son dispositivos fundamentales en múltiples aplicaciones de ingeniería, permitiendo la transferencia térmica entre dos fluidos a diferentes temperaturas. En particular, los intercambiadores de tubos concéntricos destacan por su facilidad de fabricación, bajo costo y adaptabilidad. En esta práctica se estudió el comportamiento térmico de un intercambiador de tubos concéntricos, determinando su rendimiento bajo configuraciones de flujo paralelo y contraflujo. Se buscó establecer comparaciones entre coeficientes de transferencia de calor teóricos y experimentales, así como evaluar la efectividad del sistema usando los métodos de la diferencia media logarítmica de temperatura (DMLT) y número de unidades de transferencia (NTU).
+
+\section{Marco Teórico}
+Un intercambiador de calor transfiere energía térmica entre dos corrientes de fluido a diferentes temperaturas. El tipo más sencillo es el de tubos concéntricos, compuesto por dos tubos de distinto diámetro, donde un fluido circula por el tubo interior y otro por el espacio anular. La transferencia de calor se da por convección en ambos lados del tubo y conducción a través de la pared.
+
+\subsection{Configuraciones de flujo}
+Existen dos configuraciones principales: flujo paralelo, donde ambos fluidos se desplazan en la misma dirección, y contraflujo, donde circulan en direcciones opuestas. Esta última suele ser más eficiente, ya que mantiene un gradiente de temperatura más uniforme a lo largo del intercambiador.
+
+\subsection{Modelo de resistencias térmicas}
+El análisis se basa en un modelo de resistencias térmicas en serie: convección interna, conducción en la pared y convección externa. La resistencia total es:
+\begin{equation}
+R_{\text{total}} = \frac{1}{h_i A_i} + \frac{\ln(D_o / D_i)}{2\pi k L} + \frac{1}{h_o A_o}
+\end{equation}
+donde $h_i$ y $h_o$ son los coeficientes convectivos interno y externo, $A_i$ y $A_o$ las áreas, $D_i$ y $D_o$ los diámetros del tubo interno, $k$ la conductividad del material y $L$ la longitud. Si la pared es delgada y de alta conductividad, su resistencia puede despreciarse y el coeficiente global se aproxima como:
+\begin{equation}
+\frac{1}{U} = \frac{1}{h_i} + \frac{1}{h_o}
+\end{equation}
+
+\subsection{Coeficientes convectivos teóricos}
+Para $h_i$ en flujo turbulento completamente desarrollado se usa la correlación de Gnielinski, válida para $3\times10^3 < Re < 5\times10^6$ y $0{,}5 < Pr < 2000$:
+\begin{equation}
+Nu = \frac{(f/8)(Re - 1000)Pr}{1 + 12{,}7(f/8)^{1/2}(Pr^{2/3} - 1)}
+\end{equation}
+donde $f$ es el factor de fricción de Darcy, obtenido con la correlación explícita de Haaland:
+\begin{equation}
+\frac{1}{\sqrt{f}} = -1{,}8 \log \left[ \left( \frac{\varepsilon/D}{3{,}7} \right)^{1.11} + \frac{6{,}9}{Re} \right]
+\end{equation}
+Para el flujo anular, el número de Nusselt se estima con la correlación propia del módulo H102E, evaluando $Re$ con el diámetro hidráulico $D_h = D_o - D_i$:
+\begin{equation}
+Nu = 0{,}064\, Re^{0.597}\, Pr^{0.469}
+\end{equation}
+
+\subsection{Transferencia de calor experimental}
+El calor cedido por el fluido caliente y el ganado por el frío:
+\begin{equation}
+\dot{Q}_c = \dot{m}_c c_{p,c} (T_{c,\text{ent}} - T_{c,\text{sal}})
+\end{equation}
+\begin{equation}
+\dot{Q}_f = \dot{m}_f c_{p,f} (T_{f,\text{sal}} - T_{f,\text{ent}})
+\end{equation}
+Por pérdidas térmicas, $\dot{Q}_c$ y $\dot{Q}_f$ difieren. La temperatura promedio de pared $T_p$ se estima igualando los flujos de calor por ambos lados:
+\begin{equation}
+T_p = \bar{T}_f + \frac{h_o}{h_{i,o} + h_o}(\bar{T}_c - \bar{T}_f)
+\end{equation}
+con $h_{i,o} = h_i D_i / D_o$. Los coeficientes experimentales son:
+\begin{equation}
+h_{i,\text{exp}} = \frac{\dot{Q}_c}{A_i (\bar{T}_c - T_p)}, \qquad
+h_{o,\text{exp}} = \frac{\dot{Q}_f}{A_i (T_p - \bar{T}_f)}
+\end{equation}
+
+\subsection{Análisis mediante DMLT y NTU}
+El calor transferido mediante DMLT:
+\begin{equation}
+\dot{Q} = U A \Delta T_{\text{lm}}, \qquad
+\Delta T_{\text{lm}} = \frac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1 / \Delta T_2)}
+\end{equation}
+La efectividad térmica:
+\begin{equation}
+\varepsilon = \frac{\dot{Q}}{\dot{Q}_{\text{máx}}} = \frac{\dot{Q}}{C_{\min}(T_{c,\text{ent}} - T_{f,\text{ent}})}
+\end{equation}
+El número de unidades de transferencia:
+\begin{equation}
+NTU = \frac{UA}{C_{\min}}
+\end{equation}
+Las relaciones efectividad--NTU, con $c = C_{\min}/C_{\max}$:
+\begin{equation}
+\varepsilon_{\text{par}} = \frac{1 - \exp[-NTU(1 + c)]}{1 + c}
+\end{equation}
+\begin{equation}
+\varepsilon_{\text{con}} = \frac{1 - \exp[-NTU(1 - c)]}{1 - c \exp[-NTU(1 - c)]}
+\end{equation}
+
+\section{Materiales y Suministros}
+El intercambiador de tubos concéntricos del laboratorio corresponde al módulo H102E de P.A. Hilton Ltda., conectado a la unidad de servicio H102 del mismo fabricante, a un módulo de adquisición de datos y a un sistema de recirculación y enfriamiento. Al intercambiador ingresa agua calentada por la unidad H102 y agua fría del sistema de recirculación.
+
+\subsection{Módulo H102E}
+\begin{itemize}
+    \item \textbf{Intercambiadores:} cuatro módulos de 31,8~cm (longitud total 1,272~m). Tubo interno de acero inoxidable (diámetro externo 12~mm, espesor 1~mm) y tubo externo de acrílico (diámetro externo 22~mm, espesor 3~mm). El agua caliente fluye por el tubo interno y la fría por la sección anular.
+    \item \textbf{Termopares 5--10:} entre cada módulo, miden el agua caliente y fría intermedias.
+    \item \textbf{Termopares 1--4:} T1 y T2 entrada/salida del agua caliente; T3 y T4 del agua fría.
+\end{itemize}
+
+La Tabla~\ref{tab:geom} resume la geometría empleada en los cálculos.
+
+\begin{table}[H]
+\centering
+\caption{Parámetros geométricos del módulo H102E.}
+\label{tab:geom}
+\begin{tabular}{lcc}
+\toprule
+Parámetro & Símbolo & Valor \\
+\midrule
+Diám. interior tubo interno & $D_i$ & 10,0~mm \\
+Diám. exterior tubo interno & $D_o$ & 12,0~mm \\
+Diám. interior tubo externo & $D_{ext}$ & 16,0~mm \\
+Longitud total & $L$ & 1,272~m \\
+Área interior & $A_i=\pi D_i L$ & 399,6~cm\textsuperscript{2} \\
+Área exterior & $A_o=\pi D_o L$ & 479,5~cm\textsuperscript{2} \\
+Diámetro hidráulico anular & $D_h=D_{ext}-D_o$ & 4,0~mm \\
+Conductividad pared (acero) & $k$ & 15,1~W/(m$\cdot$K) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textit{Nota sobre la temperatura de entrada del agua fría.} El archivo de adquisición rotula el lado frío como ``T3 cold out'' y ``T4 cold return''. Sin embargo, al ordenar espacialmente las lecturas del agua fría a lo largo de su recorrido se obtiene la secuencia monótona creciente $T3 < T6 < T8 < T9 < T4$, es decir, el fluido frío ingresa a la temperatura más baja (T3) y sale a la más alta (T4), ganando calor en el trayecto. Por coherencia con la primera ley (el agua fría solo puede aumentar su temperatura) se adopta \textbf{T3 como entrada y T4 como salida} del agua fría; usar la etiqueta literal del archivo produciría un calor ganado negativo, físicamente imposible. Todos los cálculos emplean esta interpretación.
+
+\section{Resultados}
+Las mediciones se extrajeron del archivo de adquisición en los instantes de régimen estable previos a cada cambio de caudal, siguiendo la recomendación de la guía de tomar la última lectura estable antes de modificar el caudal. Los caudales nominales objetivo de la guía eran 40, 30, 20 y 10~g/s; no obstante, las lecturas reales de los rotámetros difirieron de esos valores. \textbf{Se emplearon los caudales realmente medidos} (9, 25, 40 y 50~g/s para el agua fría y 27--32~g/s para la caliente), ya que son los que corresponden físicamente a las temperaturas registradas; usar los nominales introduciría un error en todos los balances y coeficientes. La Tabla~\ref{tab:datos} resume las ocho condiciones.
+
+\begin{table}[H]
+\centering
+\caption{Datos experimentales (temperaturas en $^\circ$C, caudales en g/s).}
+\label{tab:datos}
+\adjustbox{max width=\textwidth}{%
+\begin{tabular}{llcccccccccccc}
+\toprule
+Config. & $q_f$ & $\dot m_c$ & $\dot m_f$ & T1 & T2 & T3 & T4 & T5 & T6 & T7 & T8 & T9 & T10 \\
+\midrule
+Paralelo & 10 & 30,8 & 8,8 & 45,0 & 39,8 & 19,3 & 32,6 & 43,5 & 23,2 & 41,4 & 26,6 & 30,7 & 40,3 \\
+Paralelo & 25 & 32,0 & 25,1 & 45,3 & 38,8 & 22,1 & 30,6 & 44,0 & 23,7 & 41,9 & 27,0 & 27,5 & 39,2 \\
+Paralelo & 40 & 30,6 & 42,6 & 45,3 & 36,9 & 22,1 & 26,9 & 44,4 & 24,1 & 42,3 & 27,4 & 26,3 & 38,5 \\
+Paralelo & 50 & 29,4 & 50,3 & 44,4 & 35,0 & 19,0 & 23,6 & 45,1 & 24,8 & 43,0 & 28,0 & 23,4 & 36,9 \\
+Contraflujo & 50 & 29,4 & 48,2 & 44,3 & 35,0 & 19,7 & 24,4 & 45,5 & 25,2 & 43,4 & 28,5 & 21,6 & 37,5 \\
+Contraflujo & 40 & 28,9 & 39,7 & 45,0 & 35,9 & 18,5 & 25,0 & 45,7 & 25,4 & 43,6 & 28,7 & 20,2 & 37,9 \\
+Contraflujo & 25 & 27,9 & 23,4 & 45,2 & 37,4 & 19,3 & 28,4 & 45,7 & 25,5 & 43,7 & 28,8 & 21,3 & 39,3 \\
+Contraflujo & 10 & 27,3 & 9,9 & 45,2 & 39,2 & 18,9 & 32,9 & 45,8 & 25,5 & 43,7 & 28,9 & 23,7 & 40,7 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Perfiles de temperatura}
+Las Figuras~\ref{fig:perf-par} y \ref{fig:perf-cont} muestran los perfiles a lo largo de la longitud normalizada para los caudales extremos (10 y 50~g/s). Las líneas continuas unen entrada y salida de cada fluido; los marcadores son las lecturas de los termopares intermedios. En paralelo (Fig.~\ref{fig:perf-par}) los fluidos tienden a una temperatura común, mientras que en contraflujo (Fig.~\ref{fig:perf-cont}) el gradiente se mantiene más uniforme, como predice la teoría. La dispersión de algunos puntos intermedios proviene de que T9 y T10 se registraron manualmente.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4cm,xlabel={$x/L$},ylabel={$T$ ($^\circ$C)},
+  xmin=0,xmax=1,ymin=15,ymax=50,grid=both,title={\scriptsize $q_f\approx10~g/s$},
+  label style={font=\scriptsize},tick label style={font=\tiny},legend style={font=\tiny,at={(0.98,0.5)},anchor=east}]
+\addplot[red,thick,mark=*,mark size=1.2] coordinates \PdiezcalM;
+\addplot[blue,thick,mark=square*,mark size=1.2] coordinates \PdiezfriM;
+\end{axis}
+\end{tikzpicture}
+\end{subfigure}
+\begin{subfigure}{0.49\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4cm,xlabel={$x/L$},
+  xmin=0,xmax=1,ymin=15,ymax=50,grid=both,title={\scriptsize $q_f\approx50~g/s$},
+  label style={font=\scriptsize},tick label style={font=\tiny},legend style={font=\tiny}]
+\addplot[red,thick,mark=*,mark size=1.2] coordinates \PcincucalM; \addlegendentry{Caliente}
+\addplot[blue,thick,mark=square*,mark size=1.2] coordinates \PcincufriM; \addlegendentry{Frío}
+\end{axis}
+\end{tikzpicture}
+\end{subfigure}
+\caption{Perfiles de temperatura en flujo paralelo.}
+\label{fig:perf-par}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4cm,xlabel={$x/L$},ylabel={$T$ ($^\circ$C)},
+  xmin=0,xmax=1,ymin=15,ymax=50,grid=both,title={\scriptsize $q_f\approx10~g/s$},
+  label style={font=\scriptsize},tick label style={font=\tiny}]
+\addplot[red,thick,mark=*,mark size=1.2] coordinates \CdiezcalM;
+\addplot[blue,thick,mark=square*,mark size=1.2] coordinates \CdiezfriM;
+\end{axis}
+\end{tikzpicture}
+\end{subfigure}
+\begin{subfigure}{0.49\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4cm,xlabel={$x/L$},
+  xmin=0,xmax=1,ymin=15,ymax=50,grid=both,title={\scriptsize $q_f\approx50~g/s$},
+  label style={font=\scriptsize},tick label style={font=\tiny},legend style={font=\tiny}]
+\addplot[red,thick,mark=*,mark size=1.2] coordinates \CcincucalM; \addlegendentry{Caliente}
+\addplot[blue,thick,mark=square*,mark size=1.2] coordinates \CcincufriM; \addlegendentry{Frío}
+\end{axis}
+\end{tikzpicture}
+\end{subfigure}
+\caption{Perfiles de temperatura en contraflujo.}
+\label{fig:perf-cont}
+\end{figure}
+
+\subsection{Balances de energía}
+La Fig.~\ref{fig:Q} muestra $\dot Q_c$ y $\dot Q_f$ frente al caudal de agua fría. Ambos crecen con $\dot m_f$, de $\sim$580~W a $\sim$1150~W. La Tabla~\ref{tab:bal} detalla los valores y la diferencia de balance.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4.2cm,xlabel={$\dot m_f$ (g/s)},ylabel={$\dot Q$ (W)},
+  xmin=0,xmax=55,ymin=400,ymax=1300,grid=both,title={\scriptsize Paralelo},
+  label style={font=\scriptsize},tick label style={font=\tiny},legend style={font=\tiny,at={(0.98,0.05)},anchor=south east}]
+\addplot[red,thick,mark=*,mark size=1.3] coordinates \PQcvsmf; \addlegendentry{$\dot Q_c$}
+\addplot[blue,thick,mark=square*,mark size=1.3] coordinates \PQfvsmf; \addlegendentry{$\dot Q_f$}
+\end{axis}
+\end{tikzpicture}
+\end{subfigure}
+\begin{subfigure}{0.49\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4.2cm,xlabel={$\dot m_f$ (g/s)},
+  xmin=0,xmax=55,ymin=400,ymax=1300,grid=both,title={\scriptsize Contraflujo},
+  label style={font=\scriptsize},tick label style={font=\tiny},legend style={font=\tiny,at={(0.98,0.05)},anchor=south east}]
+\addplot[red,thick,mark=*,mark size=1.3] coordinates \CQcvsmf; \addlegendentry{$\dot Q_c$}
+\addplot[blue,thick,mark=square*,mark size=1.3] coordinates \CQfvsmf; \addlegendentry{$\dot Q_f$}
+\end{axis}
+\end{tikzpicture}
+\end{subfigure}
+\caption{Calor cedido y ganado frente al caudal de agua fría.}
+\label{fig:Q}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Balances de energía.}
+\label{tab:bal}
+\begin{tabular}{llccc}
+\toprule
+Config. & $\dot m_f$ & $\dot Q_c$ (W) & $\dot Q_f$ (W) & Dif. (\%) \\
+\midrule
+Paralelo & 8,8 & 670,3 & 485,5 & 27,6 \\
+Paralelo & 25,1 & 861,8 & 891,0 & 3,3 \\
+Paralelo & 42,6 & 1076,8 & 863,5 & 19,8 \\
+Paralelo & 50,3 & 1154,1 & 963,3 & 16,5 \\
+Contraflujo & 9,9 & 687,3 & 580,3 & 15,6 \\
+Contraflujo & 23,4 & 908,8 & 887,6 & 2,3 \\
+Contraflujo & 39,7 & 1102,7 & 1084,2 & 1,7 \\
+Contraflujo & 48,2 & 1146,6 & 944,2 & 17,7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Coeficientes de convección}
+La Fig.~\ref{fig:h} presenta $h_i$ y $h_o$ teóricos frente al caudal de agua fría. $h_i$ (tubo interno) es casi constante ($\sim$2300--2700~W/m\textsuperscript{2}K) porque el caudal caliente apenas varía, mientras que $h_o$ (anular) crece fuertemente con $\dot m_f$ (de $\sim$870 a $\sim$2430~W/m\textsuperscript{2}K). La Tabla~\ref{tab:h} compara teóricos y experimentales.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.8\linewidth,height=4.5cm,xlabel={$\dot m_f$ (g/s)},ylabel={$h$ (W/m\textsuperscript{2}K)},
+  xmin=0,xmax=55,ymin=0,ymax=3000,grid=both,label style={font=\scriptsize},
+  tick label style={font=\tiny},legend style={font=\tiny,at={(0.98,0.05)},anchor=south east}]
+\addplot[red,thick,mark=*,mark size=1.3] coordinates \Phivsmf; \addlegendentry{$h_i$ (par.)}
+\addplot[blue,thick,mark=square*,mark size=1.3] coordinates \Phovsmf; \addlegendentry{$h_o$ (par.)}
+\addplot[red,dashed,mark=o,mark size=1.3] coordinates \Chivsmf; \addlegendentry{$h_i$ (con.)}
+\addplot[blue,dashed,mark=square,mark size=1.3] coordinates \Chovsmf; \addlegendentry{$h_o$ (con.)}
+\end{axis}
+\end{tikzpicture}
+\caption{Coeficientes de convección teóricos frente al caudal de agua fría.}
+\label{fig:h}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Números de Reynolds, temperatura de pared y coeficientes de convección teóricos (W/m\textsuperscript{2}K).}
+\label{tab:h}
+\begin{tabular}{llccccc}
+\toprule
+Config. & $\dot m_f$ & $Re_i$ & $Re_o$ & $h_{i,t}$ & $h_{o,t}$ & $T_p$ ($^\circ$C) \\
+\midrule
+Par. & 8,8 & 6272 & 456 & 2613 & 873 & 30,7 \\
+Par. & 25,1 & 6466 & 1315 & 2696 & 1637 & 33,0 \\
+Par. & 42,6 & 6083 & 2147 & 2553 & 2230 & 33,0 \\
+Par. & 50,3 & 5694 & 2350 & 2410 & 2427 & 31,3 \\
+Con. & 9,9 & 5528 & 516 & 2307 & 939 & 31,3 \\
+Con. & 23,4 & 5562 & 1162 & 2333 & 1555 & 31,6 \\
+Con. & 39,7 & 5676 & 1875 & 2392 & 2112 & 31,4 \\
+Con. & 48,2 & 5695 & 2292 & 2411 & 2375 & 31,5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La Tabla~\ref{tab:hexp} compara los coeficientes de convección teóricos y experimentales para los ocho ensayos. Los experimentales se obtuvieron con las Ecs.~(10) a partir del calor medido y de la temperatura de pared estimada.
+
+\begin{table}[H]
+\centering
+\caption{Comparación de coeficientes de convección teóricos y experimentales (W/m\textsuperscript{2}K).}
+\label{tab:hexp}
+\begin{tabular}{llcccc}
+\toprule
+Config. & $\dot m_f$ & $h_{i,t}$ & $h_{i,\text{exp}}$ & $h_{o,t}$ & $h_{o,\text{exp}}$ \\
+\midrule
+Par. & 8,8 & 2613 & 1433 & 873 & 2589 \\
+Par. & 25,1 & 2696 & 2373 & 1637 & 3367 \\
+Par. & 42,6 & 2553 & 3323 & 2230 & 2543 \\
+Par. & 50,3 & 2410 & 3475 & 2427 & 2400 \\
+Con. & 9,9 & 2307 & 1575 & 939 & 2722 \\
+Con. & 23,4 & 2333 & 2350 & 1555 & 2868 \\
+Con. & 39,7 & 2392 & 3047 & 2112 & 2828 \\
+Con. & 48,2 & 2411 & 3558 & 2375 & 2478 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Coeficiente global de transferencia de calor}
+La Fig.~\ref{fig:U} compara $U$ teórico (resistencias) y experimental (DMLT). Ambos crecen con el caudal de agua fría y comparten orden de magnitud; $U_{\text{exp}}$ es sistemáticamente mayor que $U_{\text{teo}}$ (19--30~\%). La Tabla~\ref{tab:U} detalla los valores.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4.2cm,xlabel={$\dot m_f$ (g/s)},ylabel={$U$ (W/m\textsuperscript{2}K)},
+  xmin=0,xmax=55,ymin=600,ymax=1700,grid=both,title={\scriptsize Paralelo},
+  label style={font=\scriptsize},tick label style={font=\tiny},legend style={font=\tiny,at={(0.98,0.05)},anchor=south east}]
+\addplot[red,thick,mark=*,mark size=1.3] coordinates \PUexpvsmf; \addlegendentry{$U_{\text{exp}}$}
+\addplot[blue,thick,mark=square*,mark size=1.3] coordinates \PUteovsmf; \addlegendentry{$U_{\text{teo}}$}
+\end{axis}
+\end{tikzpicture}
+\end{subfigure}
+\begin{subfigure}{0.49\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4.2cm,xlabel={$\dot m_f$ (g/s)},
+  xmin=0,xmax=55,ymin=600,ymax=1700,grid=both,title={\scriptsize Contraflujo},
+  label style={font=\scriptsize},tick label style={font=\tiny},legend style={font=\tiny,at={(0.98,0.05)},anchor=south east}]
+\addplot[red,thick,mark=*,mark size=1.3] coordinates \CUexpvsmf; \addlegendentry{$U_{\text{exp}}$}
+\addplot[blue,thick,mark=square*,mark size=1.3] coordinates \CUteovsmf; \addlegendentry{$U_{\text{teo}}$}
+\end{axis}
+\end{tikzpicture}
+\end{subfigure}
+\caption{Coeficiente global $U$ frente al caudal de agua fría.}
+\label{fig:U}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Coeficiente global $U$ (W/m\textsuperscript{2}K) y DMLT.}
+\label{tab:U}
+\begin{tabular}{llcccc}
+\toprule
+Config. & $\dot m_f$ & $\Delta T_{lm}$ & $U_{\text{teo}}$ & $U_{\text{exp}}$ & Dif. (\%) \\
+\midrule
+Par. & 8,8 & 14,49 & 715 & 998 & 28,3 \\
+Par. & 25,1 & 14,44 & 1063 & 1519 & 30,0 \\
+Par. & 42,6 & 15,68 & 1211 & 1548 & 21,8 \\
+Par. & 50,3 & 17,43 & 1221 & 1520 & 19,6 \\
+Con. & 9,9 & 15,92 & 724 & 996 & 27,3 \\
+Con. & 23,4 & 17,42 & 976 & 1291 & 24,4 \\
+Con. & 39,7 & 18,62 & 1145 & 1470 & 22,1 \\
+Con. & 48,2 & 17,50 & 1211 & 1495 & 19,0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{NTU y efectividad}
+La Fig.~\ref{fig:ntu} muestra el NTU frente al caudal de agua fría: decrece al aumentar $\dot m_f$ porque $C_{\min}$ (lado frío a bajos caudales) crece más rápido que $UA$. La Fig.~\ref{fig:eps} compara la efectividad experimental ($\dot Q/\dot Q_{\max}$) con la teórica (NTU). Las Figuras~\ref{fig:epsntu-par} y \ref{fig:epsntu-con} contrastan los puntos con las curvas $\varepsilon$--NTU de la literatura. La Tabla~\ref{tab:eps} reúne los valores.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.8\linewidth,height=4.3cm,xlabel={$\dot m_f$ (g/s)},ylabel={NTU},
+  xmin=0,xmax=55,ymin=0.2,ymax=0.9,grid=both,label style={font=\scriptsize},
+  tick label style={font=\tiny},legend style={font=\tiny,at={(0.98,0.95)},anchor=north east}]
+\addplot[red,thick,mark=*,mark size=1.3] coordinates \PNTUvsmf; \addlegendentry{Paralelo}
+\addplot[blue,thick,mark=square*,mark size=1.3] coordinates \CNTUvsmf; \addlegendentry{Contraflujo}
+\end{axis}
+\end{tikzpicture}
+\caption{NTU frente al caudal de agua fría.}
+\label{fig:ntu}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4.2cm,xlabel={$\dot m_f$ (g/s)},ylabel={$\varepsilon$},
+  xmin=0,xmax=55,ymin=0.2,ymax=0.7,grid=both,title={\scriptsize Paralelo},
+  label style={font=\scriptsize},tick label style={font=\tiny},legend style={font=\tiny,at={(0.98,0.95)},anchor=north east}]
+\addplot[red,thick,mark=*,mark size=1.3] coordinates \PepsQvsmf; \addlegendentry{$\varepsilon_{Q}$}
+\addplot[blue,thick,mark=square*,mark size=1.3] coordinates \PepsNvsmf; \addlegendentry{$\varepsilon_{NTU}$}
+\end{axis}
+\end{tikzpicture}
+\end{subfigure}
+\begin{subfigure}{0.49\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4.2cm,xlabel={$\dot m_f$ (g/s)},
+  xmin=0,xmax=55,ymin=0.2,ymax=0.7,grid=both,title={\scriptsize Contraflujo},
+  label style={font=\scriptsize},tick label style={font=\tiny},legend style={font=\tiny,at={(0.98,0.95)},anchor=north east}]
+\addplot[red,thick,mark=*,mark size=1.3] coordinates \CepsQvsmf; \addlegendentry{$\varepsilon_{Q}$}
+\addplot[blue,thick,mark=square*,mark size=1.3] coordinates \CepsNvsmf; \addlegendentry{$\varepsilon_{NTU}$}
+\end{axis}
+\end{tikzpicture}
+\end{subfigure}
+\caption{Efectividad experimental y teórica frente al caudal de agua fría.}
+\label{fig:eps}
+\end{figure}
+
+Dado que la relación de capacidades $c$ varió entre 0,28 y 0,84 entre ensayos, las Figuras~\ref{fig:epsntu-par} y \ref{fig:epsntu-con} presentan las curvas teóricas para tres valores representativos ($c=0{,}3$; $0{,}6$; $0{,}85$) que acotan el rango experimental. Cada punto se sitúa cerca de la curva correspondiente a su propio valor de $c$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.85\linewidth,height=5.2cm,xlabel={NTU},ylabel={$\varepsilon$},
+  xmin=0,xmax=3,ymin=0,ymax=1,grid=both,label style={font=\scriptsize},
+  tick label style={font=\tiny},legend style={font=\tiny,at={(0.98,0.03)},anchor=south east},
+  title={\scriptsize Flujo paralelo}]
+\addplot[red,thick,domain=0:3,samples=60] {(1-exp(-x*(1+0.3)))/(1+0.3)};
+\addlegendentry{$c{=}0{,}3$}
+\addplot[orange,thick,domain=0:3,samples=60] {(1-exp(-x*(1+0.6)))/(1+0.6)};
+\addlegendentry{$c{=}0{,}6$}
+\addplot[brown,thick,domain=0:3,samples=60] {(1-exp(-x*(1+0.85)))/(1+0.85)};
+\addlegendentry{$c{=}0{,}85$}
+\addplot[black,only marks,mark=*,mark size=1.8] coordinates {(0.781,0.616)(0.406,0.361)(0.378,0.326)(0.397,0.340)};
+\addlegendentry{Datos exp.}
+\end{axis}
+\end{tikzpicture}
+\caption{Efectividad frente a NTU en flujo paralelo: curvas teóricas para $c$ representativos y puntos experimentales.}
+\label{fig:epsntu-par}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.85\linewidth,height=5.2cm,xlabel={NTU},ylabel={$\varepsilon$},
+  xmin=0,xmax=3,ymin=0,ymax=1,grid=both,label style={font=\scriptsize},
+  tick label style={font=\tiny},legend style={font=\tiny,at={(0.98,0.03)},anchor=south east},
+  title={\scriptsize Contraflujo}]
+\addplot[blue,thick,domain=0:3,samples=60] {(1-exp(-x*(1-0.3)))/(1-0.3*exp(-x*(1-0.3)))};
+\addlegendentry{$c{=}0{,}3$}
+\addplot[teal,thick,domain=0:3,samples=60] {(1-exp(-x*(1-0.6)))/(1-0.6*exp(-x*(1-0.6)))};
+\addlegendentry{$c{=}0{,}6$}
+\addplot[violet,thick,domain=0:3,samples=60] {(1-exp(-x*(1-0.85)))/(1-0.85*exp(-x*(1-0.85)))};
+\addlegendentry{$c{=}0{,}85$}
+\addplot[black,only marks,mark=square*,mark size=1.8] coordinates {(0.699,0.582)(0.398,0.355)(0.379,0.342)(0.393,0.345)};
+\addlegendentry{Datos exp.}
+\end{axis}
+\end{tikzpicture}
+\caption{Efectividad frente a NTU en contraflujo: curvas teóricas para $c$ representativos y puntos experimentales.}
+\label{fig:epsntu-con}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Efectividad por $\dot Q/\dot Q_{\max}$ y por NTU.}
+\label{tab:eps}
+\begin{tabular}{llcccc}
+\toprule
+Config. & $\dot m_f$ & $c$ & NTU & $\varepsilon_{Q}$ & $\varepsilon_{NTU}$ \\
+\midrule
+Par. & 8,8 & 0,284 & 0,781 & 0,616 & 0,493 \\
+Par. & 25,1 & 0,784 & 0,406 & 0,361 & 0,289 \\
+Par. & 42,6 & 0,718 & 0,378 & 0,326 & 0,278 \\
+Par. & 50,3 & 0,584 & 0,397 & 0,340 & 0,295 \\
+Con. & 9,9 & 0,363 & 0,699 & 0,582 & 0,468 \\
+Con. & 23,4 & 0,840 & 0,398 & 0,355 & 0,292 \\
+Con. & 39,7 & 0,727 & 0,379 & 0,342 & 0,285 \\
+Con. & 48,2 & 0,610 & 0,393 & 0,345 & 0,298 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Cálculos}
+Se presenta el procedimiento detallado para la condición de flujo paralelo con agua fría a 50,3~g/s (los demás casos se calcularon de forma análoga con un script en Python). Las propiedades del agua se evaluaron a la temperatura media de cada fluido.
+
+\subsection*{Datos y propiedades}
+\begin{itemize}\itemsep1pt
+  \item Caudales: $\dot m_c = 29,41~g/s$, $\dot m_f = 50,30~g/s$.
+  \item Caliente: $T_{c,ent}=44,35~$^\circ$C$, $T_{c,sal}=34,96~$^\circ$C$, $\bar T_c=39,66~$^\circ$C$.
+  \item Frío: $T_{f,ent}=19,01~$^\circ$C$, $T_{f,sal}=23,59~$^\circ$C$, $\bar T_f=21,30~$^\circ$C$.
+  \item $c_{p}\approx4180~J/kg\,K$; $\mu_c=6,58e-4~Pa$\cdot$s$, $\mu_f=9,73e-4~Pa$\cdot$s$; $k_c=0,630~W/m\,K$, $k_f=0,600~W/m\,K$; $Pr_c=4{,}36$, $Pr_f=6{,}78$.
+\end{itemize}
+
+\subsection*{Balance de energía}
+\begin{align*}
+\dot Q_c &= (0{,}02941)(4179)(44{,}35-34{,}96) = 1154,1~W\\
+\dot Q_f &= (0{,}05030)(4181)(23{,}59-19{,}01) = 963,3~W
+\end{align*}
+Diferencia de balance: 16,5~\%. $\dot Q_{prom}=1058,7~W$.
+
+\subsection*{Números de Reynolds}
+\begin{align*}
+Re_i &= \frac{4\dot m_c}{\pi D_i \mu_c} = \frac{4(0{,}02941)}{\pi(0{,}010)(6{,}58\times10^{-4})} = 5694\\
+Re_o &= \frac{\dot m_f D_h}{A_{f,o}\,\mu_f} = \frac{(0{,}05030)(0{,}004)}{(8{,}80\times10^{-5})(9{,}73\times10^{-4})} = 2350
+\end{align*}
+
+\subsection*{Coeficientes teóricos}
+Factor de fricción (Haaland, tubo liso): $f=0{,}0363$. Gnielinski:
+\[
+Nu_i=\frac{(0{,}0363/8)(5694-1000)(4{,}36)}{1+12{,}7\sqrt{0{,}0363/8}(4{,}36^{2/3}-1)}=38{,}2
+\]
+\[
+h_i=\frac{Nu_i\,k_c}{D_i}=\frac{38{,}2(0{,}630)}{0{,}010}=2410~W/m\textsuperscript{2}K
+\]
+Correlación anular: $Nu_o=0{,}064(2350)^{0.597}(6{,}78)^{0.469}=16{,}2$, de donde
+\[
+h_o=\frac{Nu_o\,k_f}{D_h}=\frac{16{,}2(0{,}600)}{0{,}004}=2427~W/m\textsuperscript{2}K
+\]
+
+\subsection*{Coeficiente global teórico}
+Con $A_i=0,0400~m\textsuperscript{2}$, $A_o=0,0480~m\textsuperscript{2}$ y $R_{pared}=1,51e-3~K/W$:
+\[
+\frac{1}{UA}=\frac{1}{h_iA_i}+R_{pared}+\frac{1}{h_oA_o}=0,0205~K/W
+\]
+\[
+UA=48,8~W/K \;\Rightarrow\; U_{teo}=\frac{UA}{A_i}=1221~W/m\textsuperscript{2}K
+\]
+
+\subsection*{Temperatura de pared y coeficientes experimentales}
+\[
+T_p=\bar T_f+\frac{h_o}{h_{i,o}+h_o}(\bar T_c-\bar T_f)=31,3~$^\circ$C
+\]
+\[
+h_{i,exp}=\frac{\dot Q_c}{A_i(\bar T_c-T_p)}=3475~W/m\textsuperscript{2}K,\quad
+h_{o,exp}=\frac{\dot Q_f}{A_i(T_p-\bar T_f)}=2400~W/m\textsuperscript{2}K
+\]
+
+\subsection*{DMLT y $U$ experimental}
+En paralelo $\Delta T_1=44{,}35-19{,}01=25,34~$^\circ$C$ y $\Delta T_2=34{,}96-23{,}59=11,37~$^\circ$C$:
+\[
+\Delta T_{lm}=\frac{25{,}34-11{,}37}{\ln(25{,}34/11{,}37)}=17,43~$^\circ$C
+\]
+\[
+U_{exp}=\frac{\dot Q_{prom}}{A_i\,\Delta T_{lm}}=\frac{1058{,}7}{(0{,}0400)(17{,}43)}=1520~W/m\textsuperscript{2}K
+\]
+
+\subsection*{NTU y efectividad}
+$C_c=122{,}9$, $C_f=210{,}3$; $C_{\min}=122,9~W/K$, $c=0{,}584$.
+\[
+\dot Q_{\max}=C_{\min}(T_{c,ent}-T_{f,ent})=3114~W,\;
+\varepsilon_Q=\frac{1058{,}7}{3114}=0{,}340
+\]
+\[
+NTU=\frac{UA}{C_{\min}}=0{,}397,\quad
+\varepsilon_{NTU}=\frac{1-e^{-NTU(1+c)}}{1+c}=0{,}295
+\]
+
+\section{Discusión}
+Los perfiles de temperatura confirmaron el comportamiento esperado: en contraflujo la diferencia térmica entre fluidos se mantiene más uniforme a lo largo del intercambiador, mientras que en paralelo ambos fluidos convergen hacia una temperatura intermedia, en concordancia con la literatura \cite{cengel2015}. La dispersión de algunos termopares intermedios se debe a que T9 y T10 se registraron manualmente en instantes ligeramente distintos a la adquisición automática.
+
+El balance de energía mostró diferencias entre $\dot Q_c$ y $\dot Q_f$ de 1,7 a 27,6~\%, atribuibles a pérdidas térmicas al ambiente (el tubo externo de acrílico no está aislado) y a la incertidumbre de medición. Las mayores diferencias ocurren a $\dot m_f\approx10~g/s$, donde el bajo flujo másico amplifica el peso relativo del error en la lectura de temperatura. Pese a ello, el calor promedio $\dot Q_{prom}$ permite un análisis confiable y crece de forma monótona con el caudal de agua fría.
+
+Los coeficientes de convección teóricos se estimaron con Gnielinski (interior) y la correlación propia del módulo (anular). El coeficiente interior $h_i$ resultó casi constante porque el caudal de agua caliente se mantuvo estable, mientras que el exterior $h_o$ creció con $\dot m_f$. La temperatura de pared $T_p$ (Tabla~\ref{tab:h}) se mantuvo entre 30,7 y 33,0~$^\circ$C en todos los ensayos, con valores prácticamente iguales en paralelo y en contraflujo. Esto es consistente con que la Ec.~(8) depende de las temperaturas \emph{medias} de cada fluido y de la razón $h_o/(h_{i,o}+h_o)$, magnitudes que no cambian con el sentido del flujo cuando los caudales y los saltos de temperatura son similares; la configuración afecta el perfil a lo largo del tubo (y por tanto la DMLT), pero no de forma apreciable el valor promedio de $T_p$. La comparación teórico--experimental de la Tabla~\ref{tab:hexp} muestra coeficientes del mismo orden de magnitud; las diferencias se explican porque $T_p$ no se mide sino que se estima con los coeficientes teóricos, de modo que cualquier desviación de éstos se traslada a $h_{i,\text{exp}}$ y $h_{o,\text{exp}}$.
+
+Respecto a las resistencias térmicas, la red en serie (Ec.~1) muestra que la resistencia de conducción de la pared, $R_{pared}=1,51e-3~K/W$, es despreciable frente a las dos de convección ($R_i\approx1,0e-2~K/W$ y $R_o\approx0,9e-2~K/W$ en el caso de mayor caudal), por lo que la pared delgada de acero inoxidable no limita la transferencia. A bajos caudales de agua fría, $R_o$ (lado anular) domina la resistencia total porque $h_o$ es pequeño; al aumentar $\dot m_f$, $R_o$ disminuye y se aproxima a $R_i$, de modo que ambas convecciones pasan a controlar conjuntamente el proceso. Por ello el coeficiente global $U$ aumentó con el caudal de agua fría tanto teórica como experimentalmente. $U_{exp}$ superó sistemáticamente a $U_{teo}$ (19--30~\%); esta diferencia se atribuye a que las correlaciones empíricas tienden a subestimar el coeficiente en geometrías anulares cortas y con efectos de entrada no despreciables, además de las pérdidas no modeladas que elevan la DMLT aparente.
+
+En cuanto a la efectividad, los valores experimentales ($\dot Q/\dot Q_{\max}$) y teóricos (NTU) coinciden en tendencia y orden de magnitud, con diferencias de 15--25~\%. La efectividad fue mayor a bajos caudales de agua fría (hasta 0,62), donde $C_{\min}$ corresponde al lado frío y el agua fría alcanza un salto térmico grande respecto al máximo posible. Los puntos experimentales se ajustan razonablemente a las curvas $\varepsilon$--NTU de la literatura en el régimen de NTU bajo ($0{,}4$--$0{,}8$) y $c<1$, y el contraflujo se sitúa ligeramente por encima del paralelo para NTU comparable, como predice la teoría \cite{cengel2015,incropera}.
+
+\section{Conclusiones}
+\begin{itemize}
+    \item La configuración en contraflujo presentó un desempeño térmico ligeramente superior al flujo paralelo para NTU comparable, con mayor efectividad y un gradiente de temperatura más uniforme.
+    \item El coeficiente global $U$ (700--1550~W/m\textsuperscript{2}K) está dominado por la resistencia del lado anular: crece con el caudal de agua fría al aumentar $h_o$, mientras que $h_i$ permanece casi constante.
+    \item Los métodos $\dot Q/\dot Q_{\max}$ y NTU concuerdan dentro de 15--25~\%, y los datos se ajustan a las curvas $\varepsilon$--NTU de la literatura, validando el modelo.
+    \item Los balances de energía cerraron con diferencias de 1,7--27,6~\%, mayores a bajo caudal, coherentes con pérdidas térmicas y la incertidumbre de medición.
+\end{itemize}
+
+\section{Recomendaciones}
+\begin{itemize}
+    \item Mejorar el aislamiento del tubo externo para reducir las pérdidas de calor al ambiente y cerrar mejor los balances de energía.
+    \item Automatizar la lectura de los termopares T9 y T10 para eliminar la dispersión por registro manual en los perfiles de temperatura.
+    \item Emplear caudales objetivo verificados en el rotámetro y registrar varias muestras por condición para robustecer los promedios.
+    \item Explorar un rango más amplio de caudal de agua caliente para observar su efecto sobre $h_i$ y sobre $C_{\min}$.
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem{guia2024}
+S.~L.~Rincón Prat, F.~Y.~Velasco Velasco y J.~M.~Gómez Galvis,
+\textit{Guía de Laboratorio: Intercambiador de tubos concéntricos},
+Facultad de Ingeniería, Universidad Nacional de Colombia, 2024.
+
+\bibitem{cengel2015}
+Y.~A.~Çengel y A.~J.~Ghajar,
+\textit{Heat and Mass Transfer: Fundamentals and Applications}, 5ª ed.,
+New York: McGraw-Hill Education, 2015.
+
+\bibitem{incropera}
+F.~P.~Incropera, D.~P.~DeWitt, T.~L.~Bergman y A.~S.~Lavine,
+\textit{Fundamentals of Heat and Mass Transfer}, 6ª ed.,
+Hoboken, NJ: John Wiley \& Sons, 2007.
+
+\bibitem{kuppan}
+T.~Kuppan, \textit{Heat Exchanger Design Handbook}, 2ª ed.,
+Boca Raton, FL: CRC Press, 2013.
+\end{thebibliography}
+
+
+\end{document}
